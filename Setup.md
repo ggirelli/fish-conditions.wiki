@@ -1,0 +1,19 @@
+## Setup
+
+1. Install OligoArrayAux if not already available. To check if the software is already available run `command -v melt.pl` or `melt.pl --version`. The first will give no output if the software is not installed, and the second will show the version of the currently installed software, if any. OligoArrayAux is available [here](http://unafold.rna.albany.edu/OligoArrayAux.php).
+2. Install GNU parallel if not already available. To check if the software is already available run `command -v parallel` or `parallel --version`. The first will give no output if the software is not installed, and the second will show the version of the currently installed software, if any. GNU parallel is available [here](https://www.gnu.org/software/parallel/).
+3. Download `fish-conditions` repository and submodules.
+
+```
+git clone git@github.com:ggirelli/fish-conditions
+cd fish-conditions
+git submodule init
+git submodule update
+```
+
+4. Test the installation with `./test/test.sh` from within the main code folder (e.g., `fish-conditions`).
+
+### Requirements
+
+- GNU parallel, tested with version 20161222.
+- OligoArrayAux, tested with version 3.8.
