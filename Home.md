@@ -1,10 +1,37 @@
-fish-conditions
-===
-
 This project contains code to select optimal uniFISH 1st and 2nd hybridization conditions for probes composed of oligonucleotides with the following structure: color sequence (C), forward sequence (F), target sequence (T), and reverse sequence (R), from 5' to 3'. Below, I will refer to the longest flap comprising R and C as L (i.e., L=R+C) and to the whole oligo as O (i.e., O=C+F+T+R).
 
 ## FISH overview
 
+<img src="https://github.com/ggirelli/fish-conditions/blob/master/images/fish.png" alt="octocat" />
+
+Our FISH protocol comprises a first hybridization round in which and unlabeled oligo is hybridized to its target, and a second hybridization round where a conjugate oligo is hybridized to the color flap.
+
+### Considerations on the two hybridization steps
+
+Default hybridization conditions are, in general: 300 mM \[Na+] (corresponding to 2xSSC), 1 uM probe concentration, 37 &deg;C and 25% formamide (FA).
+
+For the **first hybridization** (H1), the script will identify the optimal hybridization temperature, i.e., the temperature that will maximize the fraction of **hybridized** (T, as opposed to **dissociated**) and **unfolded** (as opposed to **folded**) oligos (O).
+
+For the **second hybridization** (H2), the script will identify the optimal hybridization temperature, i.e., the temperature that will maximize the fraction of **hybridized** conjugated oligos (C) over **unfolded** color-forward (CF) flaps, while avoiding whole oligo (O) dissociation.
+
+In both cases, a formamide concentration is suggested to shift the optimal temperature to the default one, i.e., the user will be free to decide whether to change the incubation temperature or the formamide concentration in the buffers.
+
+## Background
+
+Tabulated thermodynamic estimates for duplex hybridization, without mismatches, used in the [oligo-melting](http://github.com/ggirelli/oligo-melting/) package are available for: DNA:DNA (Allawi&SantaLucia, Biochemistry(36), 1997), DNA:RNA (or RNA:DNA; Sugimoto N, et al., Biochemistry(34), 1995), and RNA:RNA (Freier SM, et al., PNAS(83), 1986).
+
+Mono- (Na+) and di-valent (Mg2+) ion concentration effects
+are well characterized on the melting temperature. Formulas used in [oligo-melting](http://github.com/ggirelli/oligo-melting/) come from the following literature:
+
+* Na+: Owczarzy R, et al., Biochemistry(43), 2004
+* Mg2+: Owczarzy R, et al., Biochemistry(47), 2008
+
+Formamide (denaturant) effect is well characterized on the free energy
+(based on *m-value* estimates; Wright ES, et al., Appl Environ Microb(80), 2014). Classical model instead predicted -0.72 · [FA%] degC (McConaughy BL, et al., Biochemistry(8), 1969). A nice paper on *m-value*s: Myers JK, et al., Protein Science(4), 1995.
+
+OligoArrayAux (part of UNAFold) is used to study the secondary structure (Markham NR, et al., Bioinformatics, 2008). The software already includes mono- (Na+) and di-valent (Mg2+) ion concentration effects  at the level of free energy.
+
+As formamide effects on secondary structure are not well described in literature, only the classical correction model (McConaugy) is allowed in the current implementation.
 
 
 ## Scripts:
@@ -71,23 +98,6 @@ Both scripts can explore a range of temperature, with specified increments, arou
   -u conc         Universal (labeled) oligo concentration. Default: 1e-6 M
 ```
 
-## Background
-
-Tabulated thermodynamic estimates for duplex hybridization, without mismatches, used in the [oligo-melting](http://github.com/ggirelli/oligo-melting/) package are available for: DNA:DNA (Allawi&SantaLucia, Biochemistry(36), 1997), DNA:RNA (or RNA:DNA; Sugimoto N, et al., Biochemistry(34), 1995), and RNA:RNA (Freier SM, et al., PNAS(83), 1986).
-
-Mono- (Na+) and di-valent (Mg2+) ion concentration effects
-are well characterized on the melting temperature. Formulas used in [oligo-melting](http://github.com/ggirelli/oligo-melting/) come from the following literature:
-
-* Na+: Owczarzy R, et al., Biochemistry(43), 2004
-* Mg2+: Owczarzy R, et al., Biochemistry(47), 2008
-
-Formamide (denaturant) effect is well characterized on the free energy
-(based on *m-value* estimates; Wright ES, et al., Appl Environ Microb(80), 2014). Classical model instead predicted -0.72 · [FA%] degC (McConaughy BL, et al., Biochemistry(8), 1969). A nice paper on *m-value*s: Myers JK, et al., Protein Science(4), 1995.
-
-OligoArrayAux (part of UNAFold) is used to study the secondary structure (Markham NR, et al., Bioinformatics, 2008). The software already includes mono- (Na+) and di-valent (Mg2+) ion concentration effects  at the level of free energy.
-
-As formamide effects on secondary structure are not well described in literature, only the classical correction model (McConaugy) is allowed in the current implementation.
-
 ## Usages
 
 Before starting the analysis, the setting are showed and, after pressing "**q**", the user has the option to either review the settings again (**s**), abort the analysis (**a**) or confirm the settings and start the run (**y**).
@@ -120,7 +130,7 @@ For example, a score of 18.56 for a prove of 24 oligonucleotides means that on a
 
 Previous implementation focused on the **minimum** score of a probe, instead of the sum. The old approach resulted in lower averages, triggering the implementation of a new approach that could take all oligos into account at the same time.
 
-### Setup
+## Setup
 
 1. Install OligoArrayAux if not already available. To check if the software is already available run `command -v melt.pl` or `melt.pl --version`. The first will give no output if the software is not installed, and the second will show the version of the currently installed software, if any. OligoArrayAux is available [here](http://unafold.rna.albany.edu/OligoArrayAux.php).
 2. Install GNU parallel if not already available. To check if the software is already available run `command -v parallel` or `parallel --version`. The first will give no output if the software is not installed, and the second will show the version of the currently installed software, if any. GNU parallel is available [here](https://www.gnu.org/software/parallel/).
