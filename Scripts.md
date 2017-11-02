@@ -2,11 +2,6 @@
 - `find_fish_conditions.sh`: main bash script. Runs OligoArrayAux to analyze secondary structures and uses `oligo-melting` for first and second hybridization melting temperature calculations. Can be used to iterate over a multi-probe fasta, or to harmonize the conditions of multiple probes to be used in the same experiment.
 - `find_fish_conditions.single_probe.sh`: bash script for single-probe evaluation.
 
-### Requirements
-
-- GNU parallel, tested with version 20161222.
-- OligoArrayAux, tested with version 3.8.
-
 ### Parameters:
 
 Both scripts can explore a range of temperature, with specified increments, around the default hybridization temperature.
