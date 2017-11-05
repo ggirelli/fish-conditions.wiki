@@ -15,23 +15,19 @@ git submodule update
 
 Homebrew package manager is needed to install required software. To install homebrew, check out [this page](https://brew.sh/).
 
-If not yet available, please install `gnu-getopt` as follows:
+If not yet available, please install `gnu-getopt`, `parallel` and `python3` as follows:
 
 ```
 brew install gnu-getopt
 brew link --force gnu-getopt
-```
 
-Also, gnu-parallel (step 2 above) can be easily install with:
-
-```
 brew install parallel
 brew link --force parallel
-```
 
-Please, notice that `fish-conditions v1.1.0` has been tested only with `parallel v20161222`.
+brew install python3
+```
 
 ### Requirements
 
-- GNU parallel, tested with versions 20161222 and 20171022 on Ubuntu 16.04 and 17.10.
+- GNU `parallel`: tested with versions `20141022`, `20161222` and `20171022` on Ubuntu 16.04 and 17.10.
 - OligoArrayAux, tested with version 3.8.
