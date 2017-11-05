@@ -33,5 +33,5 @@ Please, notice that `fish-conditions v1.1.0` has been tested only with `parallel
 
 ### Requirements
 
-- GNU parallel, tested with version 20161222.
+- GNU parallel, tested with versions 20161222 and 20171022 on Ubuntu 16.04 and 17.10.
 - OligoArrayAux, tested with version 3.8.
