@@ -21,7 +21,26 @@ Use `find_fish_conditions.sh -i input.fa -o output_dir/ --harmonize` to run the 
 
 Plot generation is implemented in R and requires the R packages `argparse` and `ggplot2`. The script automatically checks for the packages, and tries to automatically install them, providing help in manually installing them if the automatic installation fails.
 
+## Probe pattern
+
+The script help page reports:
+
+```
+  -r pattern      Regular expression for probe name identification.
+                  Note: the regular expression output should be a substring of
+                        the input fasta header.
+                  Default: s/^[>\ ]*([^:]*):.*/\\1/
+```
+
+Specifically, the pattern is a so-called **regular expression**. This regular expression is fed to `sed` (Stream EDitor) that applies it to all fasta headers in the input fasta file. The output is sorted and uniqued, and used to identify the probes in the input.
+
+Specifically, <u>the regular expression output MUST be a substring of the input fasta header</u>. That is because the probe name extracted by sed is then searched for in the input fasta, and matched to the headers to identify oligos belonging to different probes.
+
+In this way, the user has almost complete flexibility in preparing the fasta headers, with the only requirement being that the probe name should be a contigous substring of the header.
+
 ## Score interpretation
+
+**Since version v1.1.1, a normalized score is automatically computed.**
 
 The current implementation uses as score the **sum** of the fraction of *good* oligos (unfolded & hybridized) in a probe. As such, dividing the score by the number of oligos provides the average fraction of *good* oligos at given hybridization conditions.
 
@@ -33,3 +52,20 @@ For example, a score of 18.56 for a prove of 24 oligonucleotides means that on a
 
 Previous implementation focused on the **minimum** score of a probe, instead of the sum. The old approach resulted in lower averages, triggering the implementation of a new approach that could take all oligos into account at the same time.
 
+## Output file
+
+In the single-probe output folder, each hybridization data has a prefix: **H1** for the first hybridization and **H2** for the second.
+
+The `H*.picked.tsv` file contains a number of information for each probe:
+- **probe**: probe name.
+- **score**: optimal condition score (non-normalized).
+- **h%FA**: %Fa to be used with default hybridization temperature.
+- **Th**: default hybridization temperature.
+- **o%FA**: default %FA.
+- **To**: hybridization temperature to be used with default %FA.
+- **Na**: default Na+ concentration.
+- **probe_conc**: default probe concentration.
+
+Thus, the user can choose whether to perform the hybridization with the default %FA or temperature of hybridization, and pick the appropriate conditions.
+
+Also, the `H*.temp_score.tsv` file contains three columns: the temperature steps, the calculated score and the normalized score. This is useful to study the behaviour of a probe in the explored temperature range.
