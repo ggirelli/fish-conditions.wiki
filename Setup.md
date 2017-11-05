@@ -11,6 +11,26 @@ git submodule update
 
 4. Test the installation with `./test/test.sh` from within the main code folder (e.g., `fish-conditions`).
 
+#### For Mac users
+
+Homebrew package manager is needed to install required software. To install homebrew, check out [this page](https://brew.sh/).
+
+If not yet available, please install `gnu-getopt` as follows:
+
+```
+brew install gnu-getopt
+brew link --force gnu-getopt
+```
+
+Also, gnu-parallel (step 2 above) can be easily install with:
+
+```
+brew install parallel
+brew link --force parallel
+```
+
+Please, notice that `fish-conditions v1.1.0` has been tested only with `parallel v20161222`.
+
 ### Requirements
 
 - GNU parallel, tested with version 20161222.
