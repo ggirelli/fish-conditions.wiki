@@ -32,5 +32,5 @@ brew install python3
 
 ### Requirements
 
-- GNU `parallel`: tested with versions `20141022`, `20161222` and `20171022` on Ubuntu 16.04 and 17.10.
+- GNU `parallel`: tested with versions `20141022`, `20161222` and `20171022` on Ubuntu 16.04 and 17.10; with version `20171022` on macOS 10.12.6.
 - OligoArrayAux, tested with version 3.8.
