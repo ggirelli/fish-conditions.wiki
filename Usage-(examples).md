@@ -54,9 +54,10 @@ Previous implementation focused on the **minimum** score of a probe, instead of 
 
 ## Output file
 
-In the single-probe output folder, each hybridization data has a prefix: **H1** for the first hybridization and **H2** for the second.
+In the single-probe output folder, there are three main output files:
 
-The `H*.picked.tsv` file contains a number of information for each probe:
+The `picked.tsv` file contains a number of information for each probe:
+- **hybr**: hybridization (H1 or H2).
 - **probe**: probe name.
 - **score**: optimal condition score (non-normalized).
 - **h%FA**: %Fa to be used with default hybridization temperature.
@@ -68,4 +69,6 @@ The `H*.picked.tsv` file contains a number of information for each probe:
 
 Thus, the user can choose whether to perform the hybridization with the default %FA or temperature of hybridization, and pick the appropriate conditions.
 
-Also, the `H*.temp_score.tsv` file contains three columns: the temperature steps, the calculated score and the normalized score. This is useful to study the behaviour of a probe in the explored temperature range.
+Also, the `temp_score.tsv` file contains four columns: temperature steps, calculated score, normalized score and hybridization. This is useful to study the behavior of a probe in the explored temperature range. The results are also plotted to `temp_score.pdf` for easier access.
+
+Finally, H1 and H2 melt_curve.optimal.pdf files provide a summary of the oligos behavior at the optimal conditions.
